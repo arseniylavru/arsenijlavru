@@ -1,18 +1,19 @@
-#!/bin/bash
-# check-service.sh — проверка ресурса /opt/pm01-s2/status.txt для LT-22
+#!/usr/bin/env bash
+# check-service.sh — проверка HTTP-кода страницы варианта LT-22
+set -euo pipefail
 
-FILE="/opt/pm01-s2/status.txt"
-EXPECTED="unit=LT-22"
+URL="${1:-http://127.0.0.1:8080/variants/LT-22/}"
+EXPECTED="200"
 
-if [ ! -f "$FILE" ]; then
-    echo "FAIL: файл $FILE не найден"
-    exit 1
-fi
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$URL" || echo "000")
 
-if grep -q "^${EXPECTED}$" "$FILE"; then
-    echo "OK: ресурс содержит $EXPECTED"
-    exit 0
+echo "URL: $URL"
+echo "HTTP_CODE: $code"
+
+if [[ "$code" == "$EXPECTED" ]]; then
+  echo "OK: сервис доступен"
+  exit 0
 else
-    echo "FAIL: строка $EXPECTED не найдена в $FILE"
-    exit 1
+  echo "FAIL: ожидался $EXPECTED, получен $code"
+  exit 1
 fi

@@ -1,33 +1,11 @@
-# S2-01 · Вариант 2.2 · LogiTrans / Склад №2 (LT-22)
+sudo setfacl -m u:vscode:rw /opt/pm01-s2/status.txt
+getfacl /opt/pm01-s2/status.txt
 
-## 1. Параметры ресурса
-- Путь: `/opt/pm01-s2/status.txt`
-- Содержимое: `unit=LT-22`
-- Владелец: root
-- Права: `644` (rw-r--r--)
-
-## 2. Матрица доступа (этап: до выдачи ACL)
-| Субъект | Права |
-|---|---|
-| Владелец (root) | rw- |
-| Группа | r-- |
-| Остальные | r-- |
-
-## 3. Проверка обычных прав
-Команда: `ls -l /opt/pm01-s2/status.txt`
-Результат: `-rw-r--r-- 1 root root ...`
-
-## 4. Выдача ACL
-Команда: `sudo setfacl -m u:vscode:rw /opt/pm01-s2/status.txt`
-Результат `getfacl`: появилась строка `user:vscode:rw-`, маска `mask::rw-`.
-
-## 5. Отзыв ACL
-Команда: `sudo setfacl -x u:vscode /opt/pm01-s2/status.txt`
-Результат `getfacl`: строка `user:vscode` удалена, ACL вернулся к исходному.
-
-## 6. Скрипт check-service.sh
-- Проверяет наличие файла `/opt/pm01-s2/status.txt`.
-- Проверяет строку `unit=LT-22`.
-- Возвращает 0 при успехе, 1 при ошибке.
-
-### Запуск 1 (успех)
+# file: opt/pm01-s2/status.txt
+# owner: root
+# group: root
+user::rw-
+user:vscode:rw-
+group::r--
+mask::rw-
+other::r--
