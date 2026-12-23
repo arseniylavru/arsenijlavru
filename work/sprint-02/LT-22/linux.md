@@ -1,11 +1,20 @@
-sudo setfacl -m u:vscode:rw /opt/pm01-s2/status.txt
-getfacl /opt/pm01-s2/status.txt
+# S2-01 · Вариант 2.2 · LogiTrans / Склад №2 (LT-22)
 
-# file: opt/pm01-s2/status.txt
-# owner: root
-# group: root
-user::rw-
-user:vscode:rw-
-group::r--
-mask::rw-
-other::r--
+## 1. Параметры ресурса
+- Путь: `/opt/pm01-s2/status.txt`
+- Содержимое: `unit=LT-22`
+- Владелец: `root`
+- Группа: `root`
+- Исходные права: `644` (`rw-r--r--`)
+
+## 2. Матрица доступа (этап: до выдачи ACL)
+
+| Субъект | Объект | Разрешено | Запрещено | Проверка | Результат |
+|---|---|---|---|---|---|
+| `root` (владелец) | `/opt/pm01-s2/status.txt` | чтение, запись | — | `sudo cat ...` | OK |
+| Группа `root` | `/opt/pm01-s2/status.txt` | чтение | запись | `getfacl` | r-- |
+| Остальные (`vscode`, `s2_reader`) | `/opt/pm01-s2/status.txt` | чтение | запись | `cat`, `echo >>` | чтение OK, запись запрещена |
+
+Команда:
+```bash
+ls -l /opt/pm01-s2/status.txt
