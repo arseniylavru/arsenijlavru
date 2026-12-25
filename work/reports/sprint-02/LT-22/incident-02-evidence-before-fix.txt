@@ -1,0 +1,14 @@
+  grantee  | table_schema | table_name | privilege_type 
+-----------+--------------+------------+----------------
+ s2_reader | s2_lt        | shipments  | INSERT
+ s2_reader | s2_lt        | shipments  | SELECT
+(2 rows)
+
+ table_schema | table_name | privilege_type 
+--------------+------------+----------------
+ s2_lt        | shipments  | INSERT
+(1 row)
+
+SET
+ERROR:  permission denied for table shipments
+{"status":"ok","database":"connected","service":"pm01-tickets"}{"company":"LogiTrans","variant":"2.2","unit_code":"LT-22","unit_name":"Склад №2"}

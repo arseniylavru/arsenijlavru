@@ -1,0 +1,11 @@
+ reader_insert 
+---------------
+ f
+(1 row)
+
+  grantee  | table_schema | table_name | privilege_type 
+-----------+--------------+------------+----------------
+ s2_reader | s2_lt        | shipments  | SELECT
+(1 row)
+
+{"status":"ok","database":"connected","service":"pm01-tickets"}{"company":"LogiTrans","variant":"2.2","unit_code":"LT-22","unit_name":"Склад №2"}
